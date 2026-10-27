@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RevealDirective } from '../../shared/reveal.directive';
 
 interface Tech {
@@ -6,12 +6,22 @@ interface Tech {
   color: string;
 }
 
+type Category = 'freelance' | 'company' | 'personal';
+type TabId = Category | 'building';
+
+interface Group {
+  id: TabId;
+  title: string;
+  subtitle: string;
+  icon: string;
+}
+
 interface Project {
   id: number;
   title: string;
   description: string;
   type: string;
-  category: 'live';
+  category: Category;
   emoji: string;
   gradient: string;
   featured: boolean;
@@ -42,14 +52,91 @@ interface Building {
   styleUrl: './projects.scss',
 })
 export class Projects {
+  groups: Group[] = [
+    {
+      id: 'freelance',
+      title: 'Freelance',
+      subtitle: 'Websites I designed and built for clients.',
+      icon: 'handshake',
+    },
+    {
+      id: 'company',
+      title: 'Company',
+      subtitle: "Products I've worked on as part of a team.",
+      icon: 'business_center',
+    },
+    {
+      id: 'personal',
+      title: 'Personal',
+      subtitle: 'Things I build on my own time.',
+      icon: 'auto_awesome',
+    },
+    {
+      id: 'building',
+      title: 'Currently Building',
+      subtitle: 'New work that will land in this portfolio soon.',
+      icon: 'construction',
+    },
+  ];
+
+  readonly active = signal<TabId>('freelance');
+
   projects: Project[] = [
+    {
+      id: 11,
+      title: 'Denefits',
+      description:
+        'A payments platform that helps businesses offer flexible billing and installment plans at checkout. At Bridging Technologies I built its fully responsive Angular UI for 10,000+ users, developed data-heavy Reactive Forms with custom validation, and improved page load performance by 35% with lazy loading and code splitting.',
+      type: 'Fintech Product · Bridging Technologies',
+      category: 'company',
+      emoji: '💳',
+      gradient: 'linear-gradient(135deg, #e0f2fe 0%, #dbeafe 50%, #ede9fe 100%)',
+      featured: true,
+      image: '/assets/projects/denefits.jpg',
+      live: 'https://www.denefits.com/',
+      techs: [
+        { name: 'Angular', color: '#dd0031' },
+        { name: 'TypeScript', color: '#3178c6' },
+        { name: 'Reactive Forms', color: '#c3002f' },
+        { name: 'Bootstrap', color: '#7952b3' },
+      ],
+      highlights: [
+        'Responsive UI for 10k+ Users',
+        'Complex Forms & Validation',
+        '35% Faster Page Loads',
+      ],
+    },
+    {
+      id: 10,
+      title: 'ORVA by LATIO',
+      description:
+        'A premium website for a customized interiors brand known for glass partitions, doors, wall paneling and wardrobe shutters. I handled the UI/UX design and frontend: an editorial luxury look, a nine-category product catalogue driven by typed data, quote and WhatsApp enquiries, and scroll animations that respect reduced-motion settings.',
+      type: 'Client Website · Interiors',
+      category: 'freelance',
+      emoji: '🚪',
+      gradient: 'linear-gradient(135deg, #f5f0e6 0%, #e8dcc4 50%, #d6c3a0 100%)',
+      featured: true,
+      image: '/assets/projects/orva.jpg',
+      techs: [
+        { name: 'Next.js 16', color: '#111827' },
+        { name: 'React 19', color: '#61dafb' },
+        { name: 'TypeScript', color: '#3178c6' },
+        { name: 'Tailwind CSS v4', color: '#38bdf8' },
+        { name: 'Motion', color: '#ec4899' },
+      ],
+      highlights: [
+        'Data-driven Product Catalogue',
+        'Quote & WhatsApp Enquiries',
+        'SEO & Partial Prerendering',
+      ],
+    },
     {
       id: 7,
       title: 'Apna Bhattu Kalan',
       description:
         'Apne Gaon Ki Apni Digital Duniya — a hyperlocal platform for Bhattu Kalan, Haryana. Residents can find local shops and services, jobs, buy & sell listings, kheti updates, notices and events, all in one trusted place.',
       type: 'Community Platform',
-      category: 'live',
+      category: 'personal',
       emoji: '🏡',
       gradient: 'linear-gradient(135deg, #dcfce7 0%, #bbf7d0 50%, #fef9c3 100%)',
       featured: true,
@@ -64,7 +151,7 @@ export class Projects {
       description:
         'Official website for Techtattava — a software development, AI/ML and tech consulting company. Presents services, expertise and company story with a modern, fast and fully responsive interface.',
       type: 'Company Website',
-      category: 'live',
+      category: 'freelance',
       emoji: '💡',
       gradient: 'linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 50%, #e0f2fe 100%)',
       featured: true,
@@ -79,7 +166,7 @@ export class Projects {
       description:
         'Personal portfolio for a GIS & Remote Sensing professional, showcasing geospatial projects, expertise and experience through a clean, content-focused design that works on every screen.',
       type: 'Portfolio Website',
-      category: 'live',
+      category: 'freelance',
       emoji: '🛰️',
       gradient: 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #ccfbf1 100%)',
       featured: false,
@@ -114,6 +201,34 @@ export class Projects {
       color: '#ec4899',
     },
   ];
+
+  inGroup(id: TabId): Project[] {
+    return this.projects.filter((p) => p.category === id);
+  }
+
+  count(id: TabId): number {
+    return id === 'building' ? this.building.length : this.inGroup(id).length;
+  }
+
+  activeGroup(): Group {
+    return this.groups.find((g) => g.id === this.active())!;
+  }
+
+  /** Arrow / Home / End keys move between tabs (WAI-ARIA tabs pattern). */
+  onTabKey(event: KeyboardEvent, index: number): void {
+    const last = this.groups.length - 1;
+    const next =
+      event.key === 'ArrowRight' ? (index === last ? 0 : index + 1)
+      : event.key === 'ArrowLeft' ? (index === 0 ? last : index - 1)
+      : event.key === 'Home' ? 0
+      : event.key === 'End' ? last
+      : -1;
+    if (next < 0) return;
+    event.preventDefault();
+    this.active.set(this.groups[next].id);
+    const tabs = (event.currentTarget as HTMLElement).parentElement?.querySelectorAll<HTMLElement>('[role="tab"]');
+    tabs?.[next]?.focus();
+  }
 
   domain(url: string): string {
     return url.replace(/^https?:\/\//, '').replace(/\/$/, '');

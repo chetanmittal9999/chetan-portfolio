@@ -46,8 +46,8 @@ export class ExperienceComponent {
       color: '#2563eb',
       tags: ['React', 'React Native', 'Tailwind CSS', 'Node.js', 'TypeScript'],
       points: [
-        "Building the company's product for web and mobile.",
-        'Working across the full stack — from APIs to polished, responsive interfaces.',
+        "Building the company's web application with the team, working across the full stack — from APIs to polished, responsive interfaces.",
+        'Single-handedly building the mobile app for Android and iOS with React Native, from architecture to release.',
         'Collaborating with a fully remote team through async communication and code reviews.',
       ],
     },

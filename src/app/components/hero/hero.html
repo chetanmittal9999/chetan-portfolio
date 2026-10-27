@@ -45,67 +45,58 @@
 <!-- ===== HERO ===== -->
 <section class="hero" id="home">
   <div class="hero__bg" aria-hidden="true">
-    <span class="blob blob--1"></span>
-    <span class="blob blob--2"></span>
-    <span class="blob blob--3"></span>
+    <span class="glow glow--1"></span>
+    <span class="glow glow--2"></span>
     <div class="hero__grid"></div>
   </div>
 
   <div class="container hero__inner">
     <!-- LEFT: copy -->
     <div class="hero__content">
-      <a href="#contact" class="hero__badge hero__badge--freelance anim" style="--d: 0.05s">
+      <a href="#contact" class="hero__badge anim" style="--d: 0.05s">
         <span class="pulse-dot"></span>
-        Available for <strong>freelance projects</strong>
+        Available for freelance work
         <span class="material-icons-round badge-arrow">arrow_forward</span>
       </a>
 
       <h1 class="hero__title anim" style="--d: 0.15s">
-        Hi, I'm <span class="text-gradient">Chetan Mittal</span>
+        <span class="hero__hello">Hi, I'm</span>
+        <span class="hero__name"
+          >Chetan Mittal<svg class="hero__underline" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M3 9 Q 80 2 160 6 T 297 4" pathLength="1" /></svg
+        ></span>
       </h1>
 
       <p class="hero__role anim" style="--d: 0.25s" aria-label="Full Stack Engineer, Frontend, React and React Native Developer">
+        <span class="hero__role-bar" aria-hidden="true"></span>
         <span aria-hidden="true">{{ typed() }}</span><span class="caret" aria-hidden="true"></span>
       </p>
 
       <p class="hero__desc anim" style="--d: 0.35s">
-        I craft fast, responsive and scalable web experiences with
-        <strong>React</strong>, <strong>React Native</strong> &amp; <strong>Node.js</strong> — products that
-        look great on every screen and feel effortless to use.
+        I build fast, responsive <strong>websites</strong>, <strong>web apps</strong> &amp;
+        <strong>mobile apps</strong> with React, React Native &amp; Node.js — products that look great on
+        every screen and feel effortless to use.
       </p>
-
-      <div class="hero__services anim" style="--d: 0.4s">
-        <span class="hero__services-label">I build for clients</span>
-        <ul>
-          <li><span class="material-icons-round">language</span>Websites</li>
-          <li><span class="material-icons-round">dashboard</span>Web Apps</li>
-          <li><span class="material-icons-round">phone_iphone</span>Mobile Apps</li>
-          <li><span class="material-icons-round">rocket_launch</span>Landing Pages</li>
-        </ul>
-      </div>
 
       <div class="hero__cta anim" style="--d: 0.45s">
         <a href="#work" class="btn btn--primary">
           View My Work <span class="material-icons-round">arrow_outward</span>
         </a>
-        <a href="#contact" class="btn btn--ghost">
-          <span class="material-icons-round">handshake</span> Hire Me for Freelance
+        <a href="/assets/resume.pdf" class="btn btn--ghost" download="Chetan-Mittal-Resume.pdf">
+          <span class="material-icons-round">download</span> Download CV
         </a>
       </div>
 
-      <div class="hero__stats anim" style="--d: 0.55s">
-        @for (s of stats; track s.label) {
-          <div class="stat">
-            <span class="stat__val">{{ s.value }}</span>
-            <span class="stat__lbl">{{ s.label }}</span>
-          </div>
-        }
-      </div>
+      <div class="hero__footer anim" style="--d: 0.55s">
+        <dl class="hero__stats">
+          @for (s of stats; track s.label) {
+            <div class="stat">
+              <dt class="stat__lbl">{{ s.label }}</dt>
+              <dd class="stat__val">{{ s.value }}</dd>
+            </div>
+          }
+        </dl>
 
-      <div class="hero__meta anim" style="--d: 0.65s">
-        <span class="hero__loc">
-          <span class="material-icons-round">location_on</span> Mohali, Punjab, India
-        </span>
         <div class="hero__socials">
           <a href="https://www.linkedin.com/in/chetanmittal01/" target="_blank" rel="noopener" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
@@ -126,8 +117,8 @@
     <!-- RIGHT: avatar -->
     <div class="hero__visual anim" style="--d: 0.3s">
       <div class="avatar">
-        <span class="ring ring--outer"></span>
-        <span class="ring ring--inner"></span>
+        <span class="avatar__dots" aria-hidden="true"></span>
+        <span class="avatar__ring" aria-hidden="true"></span>
         <div class="avatar__frame">
           <img src="/assets/cm1.png" alt="Chetan Mittal" fetchpriority="high" />
         </div>
@@ -136,9 +127,12 @@
         <span class="chip chip--2"><i style="--c: #38bdf8"></i>Tailwind CSS</span>
         <span class="chip chip--3"><i style="--c: #3c873a"></i>Node.js</span>
 
-        <div class="exp-badge">
-          <strong>1.5+</strong>
-          <span>Years of<br />Experience</span>
+        <div class="loc-card">
+          <span class="material-icons-round" aria-hidden="true">location_on</span>
+          <div>
+            <small>Based in</small>
+            <strong>Mohali, India</strong>
+          </div>
         </div>
       </div>
     </div>

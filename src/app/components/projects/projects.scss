@@ -2,6 +2,72 @@
 
 .projects { background: var(--bg-white); border-top: 1px solid var(--border); }
 
+/* ── Category tabs ── */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow-x: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+
+  &__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .3s var(--ease), color .3s, box-shadow .3s;
+
+    .material-icons-round { font-size: 18px; }
+
+    &:hover { color: var(--text-dark); }
+
+    &.is-active {
+      background: var(--bg-white);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+
+  &__count {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--bg-white);
+    color: var(--text-muted);
+    font-size: .72rem;
+  }
+
+  &__tab.is-active &__count { background: var(--accent-light); color: var(--accent); }
+}
+
+.panel {
+  margin-top: 18px;
+
+  &__sub {
+    margin-bottom: clamp(22px, 3.5vw, 32px);
+    color: var(--text-muted);
+    font-size: .92rem;
+    text-align: center;
+  }
+}
+
 /* ── Grid ── */
 .grid {
   display: grid;
@@ -228,29 +294,12 @@
 .more { display: flex; justify-content: center; margin-top: clamp(36px, 5vw, 52px); }
 
 /* ── Currently building ── */
-.building {
-  margin-top: clamp(56px, 8vw, 88px);
-
-  &__head { text-align: center; margin-bottom: 28px; }
-
-  &__title {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: clamp(1.3rem, 2.6vw, 1.7rem);
-    font-weight: 700;
-    --c: var(--accent);
-  }
-
-  &__sub { margin-top: 6px; color: var(--text-muted); font-size: .92rem; }
-
-  &__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    max-width: 1040px;
-    margin-inline: auto;
-  }
+.building__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1040px;
+  margin-inline: auto;
 }
 
 .wip {
@@ -377,6 +426,8 @@
 }
 
 @media (max-width: 600px) {
+  .tabs { justify-content: flex-start; }
+  .tabs__tab { padding: 8px 12px; font-size: .85rem; }
   .card__visual { height: 140px; }
   .card__emoji { font-size: 3.2rem; }
   .card__actions .btn { flex: 1; }
