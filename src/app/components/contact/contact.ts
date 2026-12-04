@@ -27,6 +27,6 @@ export class Contact {
       value: 'in/chetanmittal01',
       link: 'https://www.linkedin.com/in/chetanmittal01/',
     },
-    { icon: 'location_on', title: 'Location', value: 'Mohali, India · Remote', link: '' },
+    { icon: 'location_on', title: 'Location', value: 'Gurgaon, India · Remote', link: '' },
   ];
 }

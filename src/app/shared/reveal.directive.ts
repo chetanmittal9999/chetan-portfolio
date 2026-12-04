@@ -1,4 +1,5 @@
-import { AfterViewInit, Directive, ElementRef, OnDestroy, inject, input } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { AfterViewInit, Directive, ElementRef, OnDestroy, PLATFORM_ID, inject, input } from '@angular/core';
 
 /**
  * Fades/slides an element in the first time it scrolls into view.
@@ -19,8 +20,11 @@ export class RevealDirective implements AfterViewInit, OnDestroy {
 
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   private observer?: IntersectionObserver;
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   ngAfterViewInit(): void {
+    // While prerendering, leave elements hidden so they still animate in the browser.
+    if (!this.isBrowser) return;
     const node = this.el.nativeElement;
     if (typeof IntersectionObserver === 'undefined') {
       node.classList.add('is-visible');

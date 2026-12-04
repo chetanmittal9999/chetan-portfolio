@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, ElementRef, computed, signal, viewChild } from '@angular/core';
 import { RevealDirective } from '../../shared/reveal.directive';
 
 interface Tech {
@@ -7,14 +7,15 @@ interface Tech {
 }
 
 type Category = 'freelance' | 'company' | 'personal';
-type TabId = Category | 'building';
 
-interface Group {
-  id: TabId;
-  title: string;
-  subtitle: string;
-  icon: string;
-}
+const CATEGORY_LABEL: Record<Category, string> = {
+  freelance: 'Freelance',
+  company: 'Company',
+  personal: 'Personal',
+};
+
+/** How many project cards show before "See more". */
+const INITIAL_COUNT = 6;
 
 interface Project {
   id: number;
@@ -52,60 +53,7 @@ interface Building {
   styleUrl: './projects.scss',
 })
 export class Projects {
-  groups: Group[] = [
-    {
-      id: 'freelance',
-      title: 'Freelance',
-      subtitle: 'Websites I designed and built for clients.',
-      icon: 'handshake',
-    },
-    {
-      id: 'company',
-      title: 'Company',
-      subtitle: "Products I've worked on as part of a team.",
-      icon: 'business_center',
-    },
-    {
-      id: 'personal',
-      title: 'Personal',
-      subtitle: 'Things I build on my own time.',
-      icon: 'auto_awesome',
-    },
-    {
-      id: 'building',
-      title: 'Currently Building',
-      subtitle: 'New work that will land in this portfolio soon.',
-      icon: 'construction',
-    },
-  ];
-
-  readonly active = signal<TabId>('freelance');
-
   projects: Project[] = [
-    {
-      id: 11,
-      title: 'Denefits',
-      description:
-        'A payments platform that helps businesses offer flexible billing and installment plans at checkout. At Bridging Technologies I built its fully responsive Angular UI for 10,000+ users, developed data-heavy Reactive Forms with custom validation, and improved page load performance by 35% with lazy loading and code splitting.',
-      type: 'Fintech Product · Bridging Technologies',
-      category: 'company',
-      emoji: '💳',
-      gradient: 'linear-gradient(135deg, #e0f2fe 0%, #dbeafe 50%, #ede9fe 100%)',
-      featured: true,
-      image: '/assets/projects/denefits.jpg',
-      live: 'https://www.denefits.com/',
-      techs: [
-        { name: 'Angular', color: '#dd0031' },
-        { name: 'TypeScript', color: '#3178c6' },
-        { name: 'Reactive Forms', color: '#c3002f' },
-        { name: 'Bootstrap', color: '#7952b3' },
-      ],
-      highlights: [
-        'Responsive UI for 10k+ Users',
-        'Complex Forms & Validation',
-        '35% Faster Page Loads',
-      ],
-    },
     {
       id: 10,
       title: 'ORVA by LATIO',
@@ -116,7 +64,8 @@ export class Projects {
       emoji: '🚪',
       gradient: 'linear-gradient(135deg, #f5f0e6 0%, #e8dcc4 50%, #d6c3a0 100%)',
       featured: true,
-      image: '/assets/projects/orva.jpg',
+      live: 'https://orvabylatio.com/',
+      image: '/assets/projects/orva.webp',
       techs: [
         { name: 'Next.js 16', color: '#111827' },
         { name: 'React 19', color: '#61dafb' },
@@ -131,21 +80,6 @@ export class Projects {
       ],
     },
     {
-      id: 7,
-      title: 'Apna Bhattu Kalan',
-      description:
-        'Apne Gaon Ki Apni Digital Duniya — a hyperlocal platform for Bhattu Kalan, Haryana. Residents can find local shops and services, jobs, buy & sell listings, kheti updates, notices and events, all in one trusted place.',
-      type: 'Community Platform',
-      category: 'personal',
-      emoji: '🏡',
-      gradient: 'linear-gradient(135deg, #dcfce7 0%, #bbf7d0 50%, #fef9c3 100%)',
-      featured: true,
-      live: 'https://apnabhattu.techtattava.in/',
-      image: '/assets/projects/apnabhattu.jpg',
-      techs: [REACT, VITE, { name: 'Responsive UI', color: '#2563eb' }],
-      highlights: ['Local Business Directory', 'Jobs & Buy/Sell', 'Notices & Events'],
-    },
-    {
       id: 8,
       title: 'Techtattava',
       description:
@@ -156,9 +90,48 @@ export class Projects {
       gradient: 'linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 50%, #e0f2fe 100%)',
       featured: true,
       live: 'https://techtattava.in/',
-      image: '/assets/projects/techtattava.jpg',
+      image: '/assets/projects/techtattava.webp',
       techs: [REACT, VITE, { name: 'Responsive UI', color: '#2563eb' }],
       highlights: ['Software Development', 'AI/ML Services', 'Tech Consulting'],
+    },
+    {
+      id: 11,
+      title: 'Denefits',
+      description:
+        'A payments platform that helps businesses offer flexible billing and installment plans at checkout. At Bridging Technologies I built its fully responsive Angular UI for 10,000+ users, developed data-heavy Reactive Forms with custom validation, and improved page load performance by 35% with lazy loading and code splitting.',
+      type: 'Fintech Product · Bridging Technologies',
+      category: 'company',
+      emoji: '💳',
+      gradient: 'linear-gradient(135deg, #e0f2fe 0%, #dbeafe 50%, #ede9fe 100%)',
+      featured: true,
+      image: '/assets/projects/denefits.webp',
+      live: 'https://www.denefits.com/',
+      techs: [
+        { name: 'Angular', color: '#dd0031' },
+        { name: 'TypeScript', color: '#3178c6' },
+        { name: 'Reactive Forms', color: '#c3002f' },
+        { name: 'Bootstrap', color: '#7952b3' },
+      ],
+      highlights: [
+        'Responsive UI for 10k+ Users',
+        'Complex Forms & Validation',
+        '35% Faster Page Loads',
+      ],
+    },
+    {
+      id: 7,
+      title: 'Apna Bhattu Kalan',
+      description:
+        'Apne Gaon Ki Apni Digital Duniya — a hyperlocal platform for Bhattu Kalan, Haryana. Residents can find local shops and services, jobs, buy & sell listings, kheti updates, notices and events, all in one trusted place.',
+      type: 'Community Platform',
+      category: 'personal',
+      emoji: '🏡',
+      gradient: 'linear-gradient(135deg, #dcfce7 0%, #bbf7d0 50%, #fef9c3 100%)',
+      featured: true,
+      live: 'https://apnabhattu.techtattava.in/',
+      image: '/assets/projects/apnabhattu.webp',
+      techs: [REACT, VITE, { name: 'Responsive UI', color: '#2563eb' }],
+      highlights: ['Local Business Directory', 'Jobs & Buy/Sell', 'Notices & Events'],
     },
     {
       id: 9,
@@ -171,7 +144,7 @@ export class Projects {
       gradient: 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #ccfbf1 100%)',
       featured: false,
       live: 'https://amitktala.com/',
-      image: '/assets/projects/amitktala.jpg',
+      image: '/assets/projects/amitktala.webp',
       techs: [REACT, VITE, { name: 'Responsive UI', color: '#2563eb' }],
       highlights: ['GIS & Remote Sensing', 'Project Showcase', 'Personal Branding'],
     },
@@ -202,32 +175,38 @@ export class Projects {
     },
   ];
 
-  inGroup(id: TabId): Project[] {
-    return this.projects.filter((p) => p.category === id);
+  readonly initialCount = INITIAL_COUNT;
+  readonly showAll = signal(false);
+  readonly visible = computed(() =>
+    this.showAll() ? this.projects : this.projects.slice(0, INITIAL_COUNT),
+  );
+
+  readonly selected = signal<Project | null>(null);
+  private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog');
+
+  label(category: Category): string {
+    return CATEGORY_LABEL[category];
   }
 
-  count(id: TabId): number {
-    return id === 'building' ? this.building.length : this.inGroup(id).length;
+  open(project: Project): void {
+    this.selected.set(project);
+    document.documentElement.classList.add('modal-open');
+    this.dialog()?.nativeElement.showModal();
   }
 
-  activeGroup(): Group {
-    return this.groups.find((g) => g.id === this.active())!;
+  close(): void {
+    this.dialog()?.nativeElement.close();
   }
 
-  /** Arrow / Home / End keys move between tabs (WAI-ARIA tabs pattern). */
-  onTabKey(event: KeyboardEvent, index: number): void {
-    const last = this.groups.length - 1;
-    const next =
-      event.key === 'ArrowRight' ? (index === last ? 0 : index + 1)
-      : event.key === 'ArrowLeft' ? (index === 0 ? last : index - 1)
-      : event.key === 'Home' ? 0
-      : event.key === 'End' ? last
-      : -1;
-    if (next < 0) return;
-    event.preventDefault();
-    this.active.set(this.groups[next].id);
-    const tabs = (event.currentTarget as HTMLElement).parentElement?.querySelectorAll<HTMLElement>('[role="tab"]');
-    tabs?.[next]?.focus();
+  /** Runs on every close path: button, Esc key, backdrop click. */
+  onClosed(): void {
+    document.documentElement.classList.remove('modal-open');
+    this.selected.set(null);
+  }
+
+  /** A click whose target is the <dialog> itself landed on the backdrop. */
+  onDialogClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) this.close();
   }
 
   domain(url: string): string {

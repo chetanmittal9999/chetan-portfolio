@@ -275,3 +275,6 @@ button {
   }
   .reveal:not(.is-visible) { opacity: 1; }
 }
+
+/* Lock page scroll while a modal dialog is open */
+html.modal-open { overflow: hidden; }

@@ -29,12 +29,13 @@ export class SkillsComponent {
     { name: 'Tailwind CSS', level: 82, color: '#38bdf8' },
     { name: 'TypeScript', level: 80, color: '#3178c6' },
     { name: 'Node.js', level: 78, color: '#3c873a' },
+    { name: 'Python', level: 70, color: '#3776ab' },
     { name: 'PostgreSQL', level: 75, color: '#336791' },
     { name: 'MySQL', level: 72, color: '#4479a1' },
   ];
 
   marquee = [
-    'React', 'React Native', 'Tailwind CSS', 'Angular', 'TypeScript', 'JavaScript', 'Node.js', 'Express.js',
+    'React', 'React Native', 'Tailwind CSS', 'Angular', 'TypeScript', 'JavaScript', 'Python', 'Node.js', 'Express.js',
     'PostgreSQL', 'Supabase', 'MongoDB', 'MySQL', 'HTML5', 'CSS3', 'SCSS', 'Bootstrap', 'Git', 'REST APIs',
   ];
 
@@ -52,7 +53,7 @@ export class SkillsComponent {
       title: 'Backend Development',
       icon: '⚙️',
       color: '#16a34a',
-      tags: ['Node.js', 'Express.js', 'REST APIs', 'Supabase', 'JWT Auth'],
+      tags: ['Node.js', 'Python', 'Express.js', 'REST APIs', 'Supabase', 'JWT Auth'],
     },
     {
       title: 'Database',

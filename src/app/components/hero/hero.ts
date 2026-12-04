@@ -1,4 +1,5 @@
-import { Component, HostListener, OnDestroy, OnInit, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, HostListener, OnDestroy, OnInit, PLATFORM_ID, inject, signal } from '@angular/core';
 
 interface NavLink {
   id: string;
@@ -20,7 +21,7 @@ export class HeroComponent implements OnInit, OnDestroy {
     { id: 'contact', label: 'Contact' },
   ];
 
-  readonly roles = ['Full Stack Engineer', 'Frontend Developer', 'React Developer', 'React Native Developer'];
+  readonly roles = ['Full Stack Engineer', 'Frontend Developer', 'React Developer', 'React Native Developer', 'Website Developer'];
 
   readonly stats = [
     { value: '1.5+', label: 'Years Experience' },
@@ -35,14 +36,18 @@ export class HeroComponent implements OnInit, OnDestroy {
   readonly typed = signal('');
 
   private timer?: ReturnType<typeof setTimeout>;
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   ngOnInit(): void {
-    this.tick(0, 0, false);
+    // Prerendered HTML gets the first role as plain text (for crawlers);
+    // the never-ending typewriter loop only runs in the browser.
+    if (this.isBrowser) this.tick(0, 0, false);
+    else this.typed.set(this.roles[0]);
   }
 
   ngOnDestroy(): void {
     clearTimeout(this.timer);
-    document.body.classList.remove('no-scroll');
+    if (this.isBrowser) document.body.classList.remove('no-scroll');
   }
 
   @HostListener('window:scroll')

@@ -44,7 +44,7 @@ export class ExperienceComponent {
       active: true,
       icon: '🚀',
       color: '#2563eb',
-      tags: ['React', 'React Native', 'Tailwind CSS', 'Node.js', 'TypeScript'],
+      tags: ['React', 'React Native', 'Tailwind CSS', 'Node.js', 'Python', 'TypeScript'],
       points: [
         "Building the company's web application with the team, working across the full stack — from APIs to polished, responsive interfaces.",
         'Single-handedly building the mobile app for Android and iOS with React Native, from architecture to release.',
