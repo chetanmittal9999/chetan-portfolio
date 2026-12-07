@@ -1,0 +1,60 @@
+@let a = arch();
+<figure class="diagram" aria-label="System architecture diagram">
+  <ng-container *ngTemplateOutlet="node; context: { $implicit: a.client, kind: 'client' }" />
+
+  <div class="link">
+    <span class="material-icons-round" aria-hidden="true">swap_vert</span>
+    <span>{{ a.clientLink }}</span>
+  </div>
+
+  <ng-container *ngTemplateOutlet="node; context: { $implicit: a.server, kind: 'server' }" />
+
+  <div class="split">
+    @for (s of a.services; track s.title; let i = $index) {
+      <div class="split__col">
+        <div class="link">
+          <span class="material-icons-round" aria-hidden="true">south</span>
+          <span>{{ s.link }}</span>
+        </div>
+        <ng-container *ngTemplateOutlet="node; context: { $implicit: s, kind: 'service' + i }" />
+      </div>
+    }
+  </div>
+</figure>
+
+<ng-template #node let-n let-kind="kind">
+  <div [class]="'node node--' + kind">
+    <strong>{{ n.title }}</strong>
+    <span class="node__sub">{{ n.sub }}</span>
+    @if (n.items.length) {
+      <ul>
+        @for (item of n.items; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    }
+  </div>
+</ng-template>
+
+<h5 class="label">How a request flows</h5>
+<ol class="steps">
+  @for (step of a.requestFlow; track step) {
+    <li>{{ step }}</li>
+  }
+</ol>
+
+@for (sec of a.sections; track sec.title) {
+  <h5 class="label">{{ sec.title }}</h5>
+  <ol class="timeline">
+    @for (stage of sec.stages; track stage) {
+      <li>{{ stage }}</li>
+    }
+  </ol>
+  @if (sec.notes.length) {
+    <ul class="notes">
+      @for (note of sec.notes; track note) {
+        <li>{{ note }}</li>
+      }
+    </ul>
+  }
+}

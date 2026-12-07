@@ -23,7 +23,7 @@
               <img
                 class="card__shot"
                 [src]="project.image"
-                [alt]="project.title + ' — website screenshot'"
+                [alt]="project.title + (project.download ? ' — app screenshot' : ' — website screenshot')"
                 width="1000"
                 height="625"
                 loading="lazy"
@@ -34,6 +34,13 @@
             <span class="card__cat">{{ label(project.category) }}</span>
             @if (project.live) {
               <span class="card__live"><span class="pulse-dot"></span> Live</span>
+            } @else if (project.download) {
+              <span class="card__live"><span class="pulse-dot"></span> APK</span>
+            }
+            @if (project.download) {
+              <span class="card__cta">
+                <span class="material-icons-round" aria-hidden="true">download</span> Click here to download APK
+              </span>
             }
           </div>
 
@@ -111,9 +118,14 @@
 
         <div class="modal__visual" [style.background]="p.gradient">
           @if (p.image) {
-            <img [src]="p.image" [alt]="p.title + ' — homepage screenshot'" width="1000" height="625" />
+            <img [src]="p.image" [alt]="p.title + (p.download ? ' — app home screen' : ' — homepage screenshot')" width="1000" height="625" />
           } @else {
             <span class="modal__emoji" aria-hidden="true">{{ p.emoji }}</span>
+          }
+          @if (p.download) {
+            <a [href]="p.download" rel="noopener" class="btn btn--primary btn--sm modal__download">
+              <span class="material-icons-round" aria-hidden="true">android</span> Click here to download APK
+            </a>
           }
         </div>
 
@@ -124,6 +136,89 @@
           </div>
           <h3 class="modal__title" id="modal-title">{{ p.title }}</h3>
           <p class="modal__desc">{{ p.description }}</p>
+
+          @if (p.demo; as demo) {
+            <h4 class="modal__label">Watch Demo</h4>
+            <app-phone-video
+              class="modal__demo"
+              [src]="demo.src"
+              [poster]="demo.poster"
+              [framed]="demo.framed ?? true"
+              [rate]="demo.rate ?? 1"
+              [label]="p.title + ' — demo video'"
+            />
+          }
+
+          @if (p.gallery?.length) {
+            <h4 class="modal__label">App Screens</h4>
+            <div class="modal__gallery" role="region" aria-label="App screenshots" tabindex="0">
+              @for (shot of p.gallery; track shot.src) {
+                <img [src]="shot.src" [alt]="shot.alt" height="720" loading="lazy" decoding="async" />
+              }
+            </div>
+          }
+
+          @if (p.steps?.length || p.workflows?.length || p.architecture || p.challenges?.length) {
+            <div class="modal__tabs" role="tablist" aria-label="How the app works">
+              @if (p.steps?.length) {
+                <button type="button" role="tab" id="tab-steps" aria-controls="panel-steps"
+                  [class.active]="tab() === 'steps'" [attr.aria-selected]="tab() === 'steps'"
+                  (click)="selectTab('steps', $event)">How It Works</button>
+              }
+              @if (p.workflows?.length) {
+                <button type="button" role="tab" id="tab-flows" aria-controls="panel-flows"
+                  [class.active]="tab() === 'flows'" [attr.aria-selected]="tab() === 'flows'"
+                  (click)="selectTab('flows', $event)">Feature Workflows</button>
+              }
+              @if (p.architecture) {
+                <button type="button" role="tab" id="tab-arch" aria-controls="panel-arch"
+                  [class.active]="tab() === 'arch'" [attr.aria-selected]="tab() === 'arch'"
+                  (click)="selectTab('arch', $event)">Architecture</button>
+              }
+              @if (p.challenges?.length) {
+                <button type="button" role="tab" id="tab-challenges" aria-controls="panel-challenges"
+                  [class.active]="tab() === 'challenges'" [attr.aria-selected]="tab() === 'challenges'"
+                  (click)="selectTab('challenges', $event)">Challenges</button>
+              }
+            </div>
+
+            @switch (tab()) {
+              @case ('steps') {
+                <ol class="modal__steps" role="tabpanel" id="panel-steps" aria-labelledby="tab-steps">
+                  @for (step of p.steps; track step.title) {
+                    <li><strong>{{ step.title }}</strong> {{ step.text }}</li>
+                  }
+                </ol>
+              }
+              @case ('flows') {
+                <div role="tabpanel" id="panel-flows" aria-labelledby="tab-flows">
+                  @for (flow of p.workflows; track flow.title; let i = $index) {
+                    <div class="modal__flow">
+                      <h5><span class="modal__flow-num" aria-hidden="true">{{ i + 1 }}</span>{{ flow.title }}</h5>
+                      <ol>
+                        @for (stage of flow.stages; track stage) {
+                          <li>{{ stage }}</li>
+                        }
+                      </ol>
+                      @if (flow.note) {
+                        <p class="modal__flow-note">{{ flow.note }}</p>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+              @case ('challenges') {
+                @if (p.challenges; as items) {
+                  <app-challenges role="tabpanel" id="panel-challenges" aria-labelledby="tab-challenges" [items]="items" />
+                }
+              }
+              @case ('arch') {
+                @if (p.architecture; as arch) {
+                  <app-architecture role="tabpanel" id="panel-arch" aria-labelledby="tab-arch" [arch]="arch" />
+                }
+              }
+            }
+          }
 
           <h4 class="modal__label">Highlights</h4>
           <ul class="modal__highlights">
@@ -139,8 +234,13 @@
             }
           </div>
 
-          @if (p.live || p.github) {
+          @if (p.live || p.download || p.github) {
             <div class="modal__actions">
+              @if (p.download) {
+                <a [href]="p.download" rel="noopener" class="btn btn--primary btn--sm">
+                  <span class="material-icons-round" aria-hidden="true">android</span> Download APK
+                </a>
+              }
               @if (p.live) {
                 <a [href]="p.live" target="_blank" rel="noopener" class="btn btn--primary btn--sm">
                   Visit {{ domain(p.live) }} <span class="material-icons-round" aria-hidden="true">arrow_outward</span>

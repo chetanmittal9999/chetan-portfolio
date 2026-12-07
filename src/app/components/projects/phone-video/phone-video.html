@@ -1,0 +1,21 @@
+<div [class]="framed() ? 'phone' : 'plain'">
+  @if (framed()) {
+    <span class="phone__camera" aria-hidden="true"></span>
+  }
+  <video
+    [src]="src()"
+    [poster]="poster()"
+    [autoplay]="autoplay"
+    [attr.aria-label]="label()"
+    muted
+    [muted]="true"
+    loop
+    playsinline
+    controls
+    preload="metadata"
+    [attr.width]="framed() ? 720 : null"
+    #video
+    (loadedmetadata)="applyRate(video)"
+    (play)="applyRate(video)"
+  ></video>
+</div>

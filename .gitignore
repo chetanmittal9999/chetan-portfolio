@@ -42,3 +42,7 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Large binaries: hosted on GitHub Releases (GitHub rejects files > 100 MB)
+*.apk
+*.aab

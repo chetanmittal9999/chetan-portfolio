@@ -1,0 +1,21 @@
+<div class="list">
+  @for (c of items(); track c.title; let i = $index) {
+    <details class="item" [open]="i === 0">
+      <summary>
+        <span class="num" aria-hidden="true">{{ i + 1 }}</span>
+        <span class="title">{{ c.title }}</span>
+        <span class="material-icons-round chev" aria-hidden="true">expand_more</span>
+      </summary>
+      <dl>
+        <dt>Challenge</dt>
+        <dd>{{ c.challenge }}</dd>
+        <dt>Solution</dt>
+        <dd>{{ c.solution }}</dd>
+        @if (c.takeaway) {
+          <dt>Takeaway</dt>
+          <dd>{{ c.takeaway }}</dd>
+        }
+      </dl>
+    </details>
+  }
+</div>
