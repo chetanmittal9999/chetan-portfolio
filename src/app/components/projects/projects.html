@@ -35,7 +35,7 @@
             @if (project.live) {
               <span class="card__live"><span class="pulse-dot"></span> Live</span>
             } @else if (project.download) {
-              <span class="card__live"><span class="pulse-dot"></span> APK</span>
+              <span class="card__live"><span class="pulse-dot"></span> {{ project.install?.ipa ? 'Android · iOS' : 'APK' }}</span>
             }
             @if (project.download) {
               <span class="card__cta">
@@ -122,10 +122,19 @@
           } @else {
             <span class="modal__emoji" aria-hidden="true">{{ p.emoji }}</span>
           }
-          @if (p.download) {
-            <a [href]="p.download" rel="noopener" class="btn btn--primary btn--sm modal__download">
-              <span class="material-icons-round" aria-hidden="true">android</span> Click here to download APK
-            </a>
+          @if (p.download || p.install?.ipa) {
+            <div class="modal__download">
+              @if (p.download) {
+                <a [href]="p.download" rel="noopener" class="btn btn--primary btn--sm">
+                  <span class="material-icons-round" aria-hidden="true">android</span> Click here to download APK
+                </a>
+              }
+              @if (p.install?.ipa; as ipa) {
+                <a [href]="ipa" [attr.download]="p.title.split(' ')[0] + '.ipa'" class="btn btn--ghost btn--sm">
+                  <span class="material-icons-round" aria-hidden="true">phone_iphone</span> Download for iPhone
+                </a>
+              }
+            </div>
           }
         </div>
 
@@ -136,6 +145,11 @@
           </div>
           <h3 class="modal__title" id="modal-title">{{ p.title }}</h3>
           <p class="modal__desc">{{ p.description }}</p>
+
+          @if (p.install; as install) {
+            <h4 class="modal__label">Get the App</h4>
+            <app-install [app]="install" [name]="p.title.split(' ')[0]" />
+          }
 
           @if (p.demo; as demo) {
             <h4 class="modal__label">Watch Demo</h4>
@@ -239,6 +253,11 @@
               @if (p.download) {
                 <a [href]="p.download" rel="noopener" class="btn btn--primary btn--sm">
                   <span class="material-icons-round" aria-hidden="true">android</span> Download APK
+                </a>
+              }
+              @if (p.install?.ipa; as ipa) {
+                <a [href]="ipa" [attr.download]="p.title.split(' ')[0] + '.ipa'" class="btn btn--primary btn--sm">
+                  <span class="material-icons-round" aria-hidden="true">phone_iphone</span> Download IPA
                 </a>
               }
               @if (p.live) {

@@ -1,0 +1,112 @@
+@let a = app();
+
+<div class="platforms">
+  @if (a.apk) {
+    <article class="platform platform--android">
+      <div class="platform__head">
+        <span class="platform__icon"><span class="material-icons-round" aria-hidden="true">android</span></span>
+        <div>
+          <h5>Android</h5>
+          <span class="platform__meta">APK{{ a.apkSize ? ' · ' + a.apkSize : '' }}</span>
+        </div>
+      </div>
+      <p>Download and open the file. If asked, allow <em>Install unknown apps</em>.</p>
+      <a [href]="a.apk" rel="noopener" class="btn btn--primary btn--sm platform__btn">
+        <span class="material-icons-round" aria-hidden="true">download</span> Download APK
+      </a>
+    </article>
+  }
+
+  @if (a.ipa) {
+    <article class="platform platform--ios">
+      <div class="platform__head">
+        <span class="platform__icon"><span class="material-icons-round" aria-hidden="true">phone_iphone</span></span>
+        <div>
+          <h5>iPhone</h5>
+          <span class="platform__meta">IPA{{ a.ipaSize ? ' · ' + a.ipaSize : '' }} · iOS 16.4+</span>
+        </div>
+      </div>
+      <p>Not on the App Store yet. Install it free with Sideloadly using your own Apple ID.</p>
+      <div class="platform__btns">
+        <a [href]="a.ipa" [attr.download]="name() + '.ipa'" class="btn btn--primary btn--sm platform__btn">
+          <span class="material-icons-round" aria-hidden="true">download</span> Download IPA
+        </a>
+        <button type="button" class="btn btn--ghost btn--sm" (click)="openGuide()">
+          <span class="material-icons-round" aria-hidden="true">menu_book</span> Install guide
+        </button>
+      </div>
+    </article>
+  }
+</div>
+
+@if (a.ipa) {
+  <details class="guide" #guide [open]="guideOpen()" (toggle)="onToggle($event)">
+    <summary>
+      <span class="material-icons-round guide__lead" aria-hidden="true">phone_iphone</span>
+      <span class="guide__title">How to install {{ name() }} on iPhone <small>Free · about 5 minutes</small></span>
+      <span class="material-icons-round guide__chev" aria-hidden="true">expand_more</span>
+    </summary>
+
+    <div class="guide__body">
+      <h6>You need</h6>
+      <ul class="needs">
+        @for (n of needs; track n) {
+          <li>{{ n }}</li>
+        }
+      </ul>
+
+      <ol class="steps">
+        <li>
+          <strong>Install Sideloadly</strong>
+          <ul>
+            <li>Download it from <a href="https://sideloadly.io" target="_blank" rel="noopener">sideloadly.io</a>.</li>
+            <li><b>Windows only:</b> also install iTunes and iCloud from apple.com, not the Microsoft Store.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Install the app</strong>
+          <ul>
+            <li><a [href]="a.ipa" [attr.download]="name() + '.ipa'">Download {{ name() }}.ipa</a>.</li>
+            <li>Connect the iPhone to the computer and tap <b>Trust This Computer</b>.</li>
+            <li>Open Sideloadly and drag the <code>.ipa</code> file onto it.</li>
+            <li>
+              Enter your Apple ID and click <b>Start</b>. It is sent only to Apple, to sign the app. You can use a
+              separate Apple ID if you prefer.
+            </li>
+            <li>Wait for <b>Done</b>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Allow the app on your iPhone</strong>
+          <ul>
+            <li><b>Settings → General → VPN &amp; Device Management</b>, tap your Apple ID, then <b>Trust</b>.</li>
+            <li>
+              <b>Settings → Privacy &amp; Security → Developer Mode</b> → On. After the restart, tap <b>Turn On</b>.
+            </li>
+            <li>Open {{ name() }}. 🎉</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h6>Good to know</h6>
+      <div class="notes">
+        @for (n of notes; track n.title) {
+          <div class="note">
+            <span class="material-icons-round" aria-hidden="true">{{ n.icon }}</span>
+            <div><strong>{{ n.title }}</strong><p>{{ n.text }}</p></div>
+          </div>
+        }
+      </div>
+
+      <h6>If something goes wrong</h6>
+      <dl class="fixes">
+        @for (f of fixes; track f.problem) {
+          <div>
+            <dt>{{ f.problem }}</dt>
+            <dd>{{ f.fix }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </details>
+}

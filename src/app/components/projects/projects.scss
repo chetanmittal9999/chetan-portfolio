@@ -220,8 +220,15 @@
     .modal__download {
       position: absolute;
       left: 16px;
+      right: 16px;
       bottom: 16px;
-      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      .btn { box-shadow: var(--shadow-lg); }
+
+      @media (max-width: 520px) { .btn--ghost { display: none; } }
     }
 
     img { width: 100%; height: 100%; object-fit: cover; object-position: top; }

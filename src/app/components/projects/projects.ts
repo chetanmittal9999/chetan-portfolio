@@ -3,6 +3,7 @@ import { RevealDirective } from '../../shared/reveal.directive';
 import { Architecture, ArchitectureView } from './architecture/architecture';
 import { Challenge, ChallengesView } from './challenges/challenges';
 import { PhoneVideo } from './phone-video/phone-video';
+import { AppDownloads, InstallOptions } from './install/install';
 
 interface Tech {
   name: string;
@@ -20,6 +21,9 @@ const CATEGORY_LABEL: Record<Category, string> = {
 /** How many project cards show before "See more". */
 const INITIAL_COUNT = 6;
 
+const RASOILENS_APK =
+  'https://github.com/chetanmittal9999/chetan-portfolio/releases/download/rasoilens-v1.0.0/RasoiLens.apk';
+
 interface Project {
   id: number;
   title: string;
@@ -33,6 +37,8 @@ interface Project {
   live?: string;
   /** Direct download link, e.g. an Android APK. */
   download?: string;
+  /** Platform download cards (Android / iPhone) with install guide. */
+  install?: AppDownloads;
   image?: string;
   /** Demo video played inside a phone frame in the details popup. */
   demo?: { src: string; poster?: string; framed?: boolean; rate?: number };
@@ -82,7 +88,7 @@ interface Building {
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [RevealDirective, ArchitectureView, ChallengesView, PhoneVideo],
+  imports: [RevealDirective, ArchitectureView, ChallengesView, PhoneVideo, InstallOptions],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })
@@ -92,14 +98,14 @@ export class Projects {
       id: 12,
       title: 'RasoiLens — AI Kitchen Assistant',
       description:
-        'An Android app that helps Indian households waste less food. Snap your fridge and Google Gemini lists every item with quantity and freshness. The app tracks expiry, suggests recipes from 252 Indian dishes (or writes new ones with AI) using what\'s about to go bad, guides you step by step in cook mode, and builds your shopping list. Add items by photo, by voice ("ek kilo aloo, do packet doodh") or by tapping, all in English, Hindi and Hinglish.',
-      type: 'Mobile App · Android',
+        'An Android and iPhone app that helps Indian households waste less food. Snap your fridge and Google Gemini lists every item with quantity and freshness. The app tracks expiry, suggests recipes from 252 Indian dishes (or writes new ones with AI) using what\'s about to go bad, guides you step by step in cook mode, and builds your shopping list. Add items by photo, by voice ("ek kilo aloo, do packet doodh") or by tapping, all in English, Hindi and Hinglish.',
+      type: 'Mobile App · Android & iOS',
       category: 'personal',
       emoji: '🍛',
       gradient: 'linear-gradient(135deg, #fff7ed 0%, #fed7aa 50%, #fde68a 100%)',
       featured: true,
-      download:
-        'https://github.com/chetanmittal9999/chetan-portfolio/releases/download/rasoilens-v1.0.0/RasoiLens.apk',
+      download: RASOILENS_APK,
+      install: { apk: RASOILENS_APK, apkSize: '131 MB', ipa: '/RasoiLens.ipa', ipaSize: '21 MB' },
       image: '/assets/projects/rasoilens.webp',
       demo: {
         // Original video, unedited; only played a little slower.
